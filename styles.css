@@ -3212,3 +3212,129 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-text-secondary);
 }
+
+/* ========================================
+   KEYWORD HIGHLIGHTING STYLES
+   ======================================== */
+
+/* Keyword highlight base styles — color only, no backgrounds or underlines */
+.keyword-highlight {
+  display: inline;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Light mode — subtle warm brown color that's distinguishable but comfortable */
+[data-theme="light"] .keyword-highlight {
+  color: #5a4a3a;
+}
+
+[data-theme="light"] .keyword-highlight:hover {
+  color: #3d3228;
+  background-color: rgba(90, 74, 58, 0.05);
+}
+
+/* Dark mode — soft warm tone that stands out without being harsh */
+[data-theme="dark"] .keyword-highlight {
+  color: #c8b89a;
+}
+
+[data-theme="dark"] .keyword-highlight:hover {
+  color: #e0d4bc;
+  background-color: rgba(200, 184, 154, 0.08);
+}
+
+/* Tooltip styles */
+.keyword-tooltip {
+  position: absolute;
+  z-index: 10000;
+  max-width: 380px;
+  min-width: 250px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-4);
+  animation: keywordTooltipFadeIn 0.2s ease-out;
+  pointer-events: none;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+@keyframes keywordTooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.keyword-tooltip .tooltip-term {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-base);
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.keyword-tooltip .tooltip-translation {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-base);
+}
+
+.keyword-tooltip .tooltip-definition {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+  line-height: var(--line-height-relaxed);
+}
+
+.keyword-tooltip .tooltip-details {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-light);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Dark mode tooltip adjustments */
+[data-theme="dark"] .keyword-tooltip {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-xl), 0 0 20px rgba(129, 140, 248, 0.1);
+}
+
+/* Responsive tooltip for mobile */
+@media (max-width: 768px) {
+  .keyword-tooltip {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100vw - 32px) !important;
+    max-width: 350px !important;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+
+/* Print styles - remove keyword color differentiation for printing */
+@media print {
+  .keyword-highlight {
+    color: inherit !important;
+    background: none !important;
+    cursor: default;
+  }
+  
+  .keyword-tooltip {
+    display: none !important;
+  }
+}
+
